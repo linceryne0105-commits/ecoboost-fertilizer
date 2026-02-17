@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBoost | Sustainable Solutions</title>
+    <style>
+        :root {
+            --primary-green: #4f6d2f; 
+            --light-bg: #f4f4f4;      
+            --white: #ffffff;
+            --text-dark: #333333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: var(--light-bg); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 10%;
+            border-bottom: 1px solid #e0e0e0;
+            position: relative;
+            z-index: 10;
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-green); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 0.9rem; font-weight: 500; cursor: pointer; }
+        
+        .buy-now {
+            background-color: var(--primary-green);
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 40px 10% 20px;
+            background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)), 
+                        url('image_7b24a7.jpg'); 
+            background-size: cover;
+            background-position: center;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 800px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: translateY(60px); 
+        }
+
+        .hero-card h1 { color: var(--primary-green); font-size: 2.5rem; margin-bottom: 10px; }
+
+        /* View Product Button Style */
+        .view-btn {
+            background: var(--primary-green);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .view-btn:hover { background: #3e5625; }
+
+        /* --- CONTACT SIDE PANEL --- */
+        #contactPanel {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            right: 0;
+            background-color: var(--white);
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .panel-content { padding: 30px; color: var(--text-dark); }
+        .panel-content h2 { color: var(--primary-green); margin-bottom: 20px; border-bottom: 2px solid var(--primary-green); padding-bottom: 10px; }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            font-size: 36px;
+            text-decoration: none;
+            color: #888;
+        }
+
+        .contact-item { margin-bottom: 25px; }
+        .contact-item strong { display: block; color: var(--primary-green); font-size: 0.8rem; text-transform: uppercase; }
+
+        /* Features/Testimonial Styles */
+        .features { margin-top: 120px; padding: 40px 10%; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .feature-card { background: var(--white); padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .testimonial-section { margin: 40px 10%; background: var(--primary-green); padding: 60px 40px; border-radius: 15px; color: white; }
+        .testimonial-card { background: white; color: #333; padding: 40px; border-radius: 10px; max-width: 600px; margin: 0 auto; text-align: center; }
+
+        footer { padding: 40px 10%; text-align: center; color: #888; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div id="contactPanel">
+        <a href="javascript:void(0)" class="close-btn" onclick="closeContact()">&times;</a>
+        <div class="panel-content">
+            <h2>Company Contacts</h2>
+            <div class="contact-item">
+                <strong>Email Address</strong>
+                <p>ecoboost.fertilizer@gmail.com</p>
+            </div>
+            <div class="contact-item">
+                <strong>Phone Number</strong>
+                <p>+255 779 254 748</p>
+            </div>
+            <div class="contact-item">
+                <strong>Headquarters</strong>
+                <p>929, Ngusero , Arusha City</p>
+            </div>
+            <div class="contact-item">
+                <strong>Founder & Developer</strong>
+                <p>Colince S.</p>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <a href="project.html" class="logo">EcoBoost 🌿</a>
+        <ul class="nav-links">
+            <li><a href="project.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a onclick="openContact()">Contact</a></li> 
+            <li><a href="shop.html" class="buy-now">Buy Now</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-card">
+            <h1>Give Your Soil a Second Life</h1>
+            <p style="margin-bottom: 20px;">Premium organic liquid fertilizer crafted from upcycled food waste. High-performance nutrition for a green planet.</p>
+            <button type="button" class="view-btn" onclick="window.location.href='shop.html'">
+                View Products
+            </button>
+        </div>
+    </header>
+
+    <main class="features">
+        <h2 style="margin-bottom: 20px;">Features</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🌿 Purely Organic</h3>
+                <p>No synthetic chemicals. Just raw power of nature fermented to perfection.</p>
+            </div>
+            <div class="feature-card">
+                <h3>♻️ Zero Waste</h3>
+                <p>We've diverted over 5,000 tons of food waste from landfills since 2024.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📈 Pro Growth</h3>
+                <p>Increase yields and plant health by recycling coffee grounds and organic waste.</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="testimonial-section">
+        <div class="testimonial-card">
+            <p>"Organic liquid fertilizer for a natural soil and good yields, never depend on industrial chemical fertilizers."</p>
+            <div style="margin-top:20px; color: var(--primary-green); font-weight: bold;">— Colince.S, founder and developer</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 EcoBoost Sustainable Solutions. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function openContact() { document.getElementById("contactPanel").style.width = "350px"; }
+        function closeContact() { document.getElementById("contactPanel").style.width = "0"; }
+    </script>
+
+</body>
+</html>
